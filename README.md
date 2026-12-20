@@ -1,5 +1,7 @@
 # Orbits of graded Keller maps of weight (1,−1,−2)
 
+Archived on Zenodo: [doi:10.5281/zenodo.25459331](https://doi.org/10.5281/zenodo.25459331) (all versions).
+
 Paper and verification scripts: *Orbits of graded Keller maps of weight (1,−1,−2): Gallagher's
 family and a second family* (12 pages, `paper/graded-keller-orbits.pdf`).
 
