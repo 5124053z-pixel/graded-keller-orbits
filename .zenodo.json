@@ -1,0 +1,28 @@
+{
+  "title": "Orbits of graded Keller maps of weight (1,-1,-2): Gallagher's family and a second family",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Maeda, Akihiro"
+    }
+  ],
+  "description": "<p>Paper (12 pages) and verification scripts.</p><p>We study polynomial maps F: C^3 -&gt; C^3 with constant Jacobian determinant that are equivariant for the G_m-action of weight (1,-1,-2), up to the action of the group of pairs of equivariant automorphisms of source and target. For Gallagher's family of such maps we show that, for seeds p in a dense open set, two members are in the same orbit if and only if their seeds are proportional; so the orbits of the members of geometric degree N are, at generic points, in bijection with an open subset of a projective space of dimension N-3, and the admissible markings of a seed give distinct orbits. For N=5 this gives a 2-parameter family of pairwise inequivalent maps in Ju's quartic-seed class, which answers his question on its orbit space at generic points. We then construct a second family, from the plane maps with Jacobian determinant a coordinate function of an earlier note: for every m &gt;= 2, maps of geometric degree 2m indexed by a polynomial g of degree m and a marked root of an associated polynomial. For g in a dense open set, two members are in the same orbit if and only if the pairs differ by the scalings g -&gt; mu g(lambda s); this gives (m-2)-dimensional families of pairwise inequivalent maps. The two families share no orbit.</p><p>Not refereed by a human expert; written proofs only, not formalized. Read once by an independent AI system. Developed with the assistance of Claude (Anthropic).</p>",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "Jacobian conjecture",
+    "Keller maps",
+    "graded Keller maps",
+    "orbit classification",
+    "polynomial automorphisms"
+  ],
+  "related_identifiers": [
+    {"identifier": "10.5281/zenodo.21479195", "relation": "references", "scheme": "doi"},
+    {"identifier": "10.5281/zenodo.25050487", "relation": "references", "scheme": "doi"},
+    {"identifier": "10.5281/zenodo.25402961", "relation": "references", "scheme": "doi"},
+    {"identifier": "arXiv:2608.02863", "relation": "references", "scheme": "arxiv"},
+    {"identifier": "arXiv:2607.20210", "relation": "references", "scheme": "arxiv"}
+  ],
+  "notes": "The paper is licensed under CC BY 4.0; the scripts under the MIT licence."
+}

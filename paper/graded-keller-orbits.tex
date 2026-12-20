@@ -1,0 +1,785 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{thmA}{Theorem A}
+\newtheorem*{thmB}{Theorem B}
+\newtheorem*{thmC}{Theorem C}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Gs}{\mathcal G^\sharp}
+\newcommand{\bF}{\overline F}
+\newcommand{\gt}{\tilde g}
+\newcommand{\Fix}{\operatorname{Fix}}
+
+\title[Orbits of graded Keller maps of weight $(1,-1,-2)$]{Orbits of graded Keller maps of
+weight $(1,-1,-2)$: Gallagher's family and a second family}
+\author{Akihiro Maeda}
+\email{5124053z@g.hit-u.ac.jp}
+\date{21 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We study polynomial maps $F\colon\C^3\to\C^3$ with constant Jacobian determinant that are
+equivariant for the $\Gm$-action of weight $(1,-1,-2)$, up to the action of the group $\Gs$ of
+pairs of equivariant automorphisms of source and target. For Gallagher's family of such maps we
+show that, for seeds $p$ in a dense open set, two members are in the same orbit if and only if
+their seeds are proportional; so the orbits of the members of geometric degree $N$ are, at
+generic points, in bijection with an open subset of a projective space of dimension $N-3$, and
+the (at most $N-2$) admissible markings of a seed give distinct orbits. For $N=5$ this gives a
+$2$-parameter family of pairwise inequivalent maps in Ju's quartic-seed class, which answers his
+question on its orbit space at generic points. We then construct a
+second family, from the plane maps with Jacobian determinant a coordinate function of an earlier
+note: for every $m\ge2$, maps of geometric degree $2m$ indexed by a polynomial $g$ of degree $m$
+and a marked root $s_\star$ of an associated polynomial. For $g$ in a dense open set, two members are
+in the same orbit if and only if the pairs $(g,s_\star)$ differ by the scalings
+$g\mapsto\mu g(\lambda s)$; this gives $(m-2)$-dimensional families of pairwise inequivalent maps.
+The two families share no orbit. All proofs are written proofs; none is formalized.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $\Gm$ act on $\C^3$ by $t\cdot(x_1,x_2,x_3)=(tx_1,t^{-1}x_2,t^{-2}x_3)$. A \emph{graded
+Keller map} of weight $(1,-1,-2)$ is a $\Gm$-equivariant polynomial map $F\colon\C^3\to\C^3$ with
+constant nonzero Jacobian determinant. The counterexamples to the Jacobian conjecture in
+dimension three found in July 2026 (Alp\"oge's map and Gallagher's family \cite{Ga}) are of this
+kind. Shaska \cite{Sh} described such maps by three polynomials $(A,B,\Lambda)$ in the invariants
+and introduced the parameter varieties $Y^\circ_{1,2,d}$ of maps whose polynomials have degrees
+bounded by a box $d=(d_1,d_2,d_3)$. The natural equivalence is the action of the group $\Gs$ of
+pairs of equivariant polynomial automorphisms of source and target \cite[\S8]{Sh}, \cite{KS}. In
+\cite[Remark~8.13]{Sh} Shaska asks whether the box $(4,3,1)$ is a single orbit and, more
+generally, when $Y^\circ_{1,2,d}$ is positive dimensional modulo this group. Ju \cite{Ju2} showed
+that every point of a class $\mathcal C$ of maps in the box of Gallagher's quartic seeds is
+equivalent to a Gallagher map, stated that this is not a moduli statement, and left the dimension
+of the orbit space open \cite[Open problem~(5)]{Ju2}.
+
+\subsection*{Gallagher's family}
+A Gallagher seed of degree $d\ge2$ is a polynomial $p$ with $p(0)=0$, $\int_0^1p=0$ and the open
+conditions recalled in Section~\ref{sec:gal}; with $b\in\C^\times$ it gives a graded Keller map
+$F_{p,b}$ of geometric degree $N=d+1$ \cite{Ga}. Let $V_d$ be the $(d-1)$-dimensional vector space
+of polynomials $p$ of degree $\le d$ with $p(0)=0$ and $\int_0^1p=0$, and $R(w)=\int_0^wp$.
+
+\begin{thmA}
+Let $d\ge2$ and let $U_d\subset V_d$ be the set of Gallagher seeds of degree $d$ such that
+\begin{itemize}
+\item[(G1)] the multiset of roots of $p'$ is not invariant under $w\mapsto\zeta w$ for any
+$\zeta\ne1$, and
+\item[(G2)] $p$ and $R$ have no common nonzero root.
+\end{itemize}
+$U_d$ is Zariski open and dense in $V_d$ and stable under $p\mapsto\nu p$. For
+$p_1,p_2\in U_d$ and $b_1,b_2\in\C^\times$, the maps $F_{p_1,b_1}$ and $F_{p_2,b_2}$ are
+$\Gs$-equivalent if and only if $p_2=\nu p_1$ for some $\nu\in\C^\times$. Consequently the
+$\Gs$-orbits of the maps $F_{p,b}$, $p\in U_d$, are in bijection with the open subset $U_d/\C^\times$
+of the projective space $\mathbb P(V_d)$ of dimension $d-2=N-3$. Each class of the set of cusps
+(the roots of $p'$ modulo $w\mapsto\lambda w$) is carried by at most $d-1$ seeds up to scaling,
+one for each nonzero root of $R/w^2$ (the markings); those lying in $U_d$ give pairwise distinct
+orbits (in our examples with $d=3,4,5$ all $d-1$ markings are admissible).
+\end{thmA}
+
+For $N=3$ the orbit space is a point (Alp\"oge's map), consistent with the one-orbit statement of
+Kistner--Shaska \cite[Thm.~8.5]{KS} for the box $(4,3,1)$. For $N=4$ it is generically a
+projective line, with two orbits over each class of cusps. For $N=5$, Ju's Theorem~A \cite{Ju2}
+moves every point of the class $\mathcal C$ (in the box $(8,7,1)$, in Shaska's ordering
+$(\deg A,\deg B,\deg\Lambda)$; Ju lists it as $(7,8,1)$) by a subgroup of $\Gs$ to a quartic-seed
+map, so Theorem~A shows that the map $U_4/\C^\times\to\mathcal C/\Gs$ is injective, where
+$U_4/\C^\times$ is an open subset of $\mathbb P^2$: the generic quartic-seed maps form a
+$2$-parameter family of pairwise inequivalent maps in $\mathcal C$. This answers Ju's Open
+problem~(5) at generic points, for graded equivalence. It does not exclude that a map with a
+non-generic seed is equivalent to one with a generic seed, it puts no algebraic structure on
+$\mathcal C/\Gs$, and it says nothing about points of the box outside $\mathcal C$.
+
+The upper bound $N-3$ is clear (the family has $d$ parameters and two obvious scalings); the
+content of Theorem~A is injectivity at generic points, in particular that the different markings
+are not equivalent. The key steps are: equivalences preserve the curve of non-properness and the
+origin; a transport identity reduces to a single seed; a lemma on fixed curves of plane
+automorphisms, deduced from the Friedland--Milnor classification \cite{FM}, forces the target
+automorphism to be trivial; and the monodromy of Gallagher's inverse equation is the full
+symmetric group.
+
+\subsection*{A second family}
+The seeds of the second family are the pairs $p,q\in\C[z,y]$ with $\{p,q\}=z$ of \cite{M}, for
+$c=w^2$:
+\[
+  s=zy,\quad w=y\,h(s),\quad g=s\,h,\qquad p=s+w^2,\qquad q=z+r(w,p),
+\]
+\[
+  r(W,P)=\int_0^W2g'(P-\tau^2)\,d\tau .
+\]
+For $h=1$ these are Speyer's tangent sweeps underlying Gallagher's family \cite{Sp,M}; here $h$
+is not constant. Write $g=\sum_{k=1}^mg_ks^k$ and $\gt(s)=\sum_{k=1}^mg_ks^k/(2k-1)$.
+
+\begin{proposition}\label{prop:exist}
+Let $m\ge2$ and let $\mathcal I_m$ be the set of pairs $(g,s_\star)$, $\deg g=m$, $s_\star\ne0$, with
+$g(0)=0\ne g'(0)$, $g$ with $m$ distinct roots, $\gt(s_\star)=0\ne\gt'(s_\star)$, $g(s_\star)\ne0$ and
+$h'(s_\star)\ne0$. Then $\mathcal I_m$ is a nonempty Zariski open subset of the irreducible
+$m$-dimensional variety $\{\gt(s_\star)=0,\ s_\star\ne0\}$, and for $(g,s_\star)\in\mathcal I_m$ and
+$W_0^2=-s_\star$ Section~\ref{sec:lift} gives a graded Keller map $F_{g,W_0}$ with Jacobian
+determinant $-1$, in the box
+$d_m=(6m-4,\,(6m-2)(m-1)+3m-2,\,1)$, of geometric degree $2m$, whose quotient map has a
+non-properness set with exactly $m$ irreducible components.
+\end{proposition}
+
+The boxes for $m=2,\dots,7$ are $(8,14,1)$, $(14,39,1)$, $(20,76,1)$, $(26,125,1)$, $(32,186,1)$,
+$(38,259,1)$; in one example for each of these $m$ the degree bounds are attained
+(Section~\ref{sec:checks}).
+
+\begin{thmB}
+Let $m\ge2$ and $(g,s_\star),(g',s_\star')\in\mathcal I_m$.
+\begin{enumerate}
+\item If $g'(s)=\mu g(\lambda s)$ and $s_\star'=s_\star/\lambda$ ($\mu,\lambda\in\C^\times$), then
+$F_{g,W_0}$ and $F_{g',W_0'}$ are $\Gs$-equivalent, for all choices of $W_0,W_0'$.
+\item If $F_{g,W_0}$ and $F_{g',W_0'}$ are $\Gs$-equivalent, then $g'(s)=\mu g(\lambda s)$.
+\item There is a Zariski open dense subset $\mathcal U_m\subset\mathcal I_m$, stable under the
+scalings, on which: $F_{g,W_0}\sim F_{g',W_0'}$ if and only if
+$(g',s_\star')=(\mu g(\lambda\,\cdot),s_\star/\lambda)$. For $m\ge3$ one may take the pairs with $g_2\ne0$
+for which the monodromy group of a covering defined in Section~\ref{sec:mark} is $S_{2m-2}$; for
+$m=2$, $\mathcal U_2=\mathcal I_2$.
+\end{enumerate}
+Hence for $m\ge3$ the orbits of the maps $F_{g,W_0}$, $(g,s_\star)\in\mathcal U_m$, are in bijection
+with the $(m-2)$-dimensional variety $\mathcal U_m/(\Gm)^2$: a continuous $(m-2)$-dimensional
+family of pairwise inequivalent graded Keller maps of geometric degree $2m$ in the box $d_m$.
+\end{thmB}
+
+\begin{thmC}
+No map $F_{g,W_0}$ of Proposition~\ref{prop:exist} is $\Gs$-equivalent to a member of Gallagher's
+family: the non-properness set of the quotient map has $m\ge2$ components for the former and one
+for the latter.
+\end{thmC}
+
+\subsection*{Prior work}
+Kistner and Shaska \cite[Thm.~3.18]{KS} give families of graded Keller maps of weight $(1,-1,-1)$
+whose seed spaces have dimension growing with the degree, and state that no separation of orbits
+is claimed there; their Theorem~7.9 classifies the orbits of a one-parameter family of weight
+$(1,-1,-1)$ and geometric degree $12$. Theorems~A and~B are orbit classifications of this kind in
+weight $(1,-1,-2)$. Yan \cite{Yan} gives, for each composite geometric degree $pq$, countably many
+pairwise inequivalent Keller maps of $\C^3$ (not graded, not in a continuous family), answering
+for these degrees the remark of Gao \cite{Gao} that the degree argument does not compare maps of
+the same geometric degree. Dharkar \cite{Dh} proves that, inside a class of graded maps linear in
+$x_3$ and with degree bounds, the reduced Keller locus is one orbit (that of Alp\"oge's map); the
+maps of the second family are outside that class. Ju \cite{Ju1,Ju2} classifies the points of two
+small regions (maps quadratic in the invariant $v$; the class $\mathcal C$), finding only
+Gallagher maps, without a moduli statement; the second family lies outside both regions.
+We have not found Theorems~A or~B in the literature we searched (arXiv, Zenodo and the GitHub
+repositories cited, up to 21 December 2026); the search was not exhaustive.
+
+\subsection*{Status}
+The proofs are written proofs. They have not been formalized and have not been read by a human
+specialist. The whole text was read once by an independent AI system, which recomputed the main
+formulas; its corrections (a sign, an inverted constant, gaps in the nonemptiness and irreducibility
+arguments, an overstatement about $N=5$, and notation) are incorporated. Points to
+note: the descent lemma (Lemma~\ref{lem:descent}, \cite[Lemma~5.1]{KS}), on which the fact that
+equivalences fix the origin rests, was checked by us when first used but not re-read for
+Theorem~A; the Friedland--Milnor classification was consulted through Bedford's lecture notes
+\cite{Be}, and the case analysis for elementary maps in Lemma~\ref{lem:fixed} is ours; the
+nonemptiness of (G2) for all $d$ is a sketch (checked for $d=3,4,5$); in
+Proposition~\ref{prop:mono} the analytic (Rouch\'e) part of the
+induction is a sketch. Seeds outside (G1), (G2), and equivalence under non-graded automorphisms
+of $\C^3$, are not treated. Computer checks are marked as such and listed in
+Section~\ref{sec:checks}.
+
+\section{Graded maps of weight $(1,-1,-2)$}\label{sec:graded}
+
+The invariants are $u=x_1x_2$, $v=x_1^2x_3$. The polynomials of weight $1$ are $x_1\C[u,v]$, of
+weight $-1$ are $x_2\C[u,v]+x_1x_3\C[u,v]=x_1^{-1}(u,v)$, and of weight $-2$ are
+$x_3\C[u,v]+x_2^2\C[u,v]=x_1^{-2}(u^2,v)$. Hence every equivariant polynomial map is
+\begin{equation}\label{eq:graded}
+  F=(x_1\Lambda,\ x_1^{-1}B,\ x_1^{-2}A),\qquad \Lambda\in\C[u,v],\ B\in(u,v),\ A\in(u^2,v),
+\end{equation}
+and it induces on the invariants the \emph{quotient map} $\bF=(B\Lambda,\ A\Lambda^2)$. With
+$\{f,k\}=f_uk_v-f_vk_u$ and $\mu=\Lambda\{B,A\}+2A\{B,\Lambda\}+B\{\Lambda,A\}$ one has, since the
+bracket is a derivation in each argument,
+\begin{equation}\label{eq:mu}
+  \{B\Lambda,A\Lambda^2\}=\Lambda^2\mu .
+\end{equation}
+By \cite[Thm.~8.3]{Sh} (equivalently \cite[Thm.~7.1, Rem.~7.2]{Sh}), $F$ has constant nonzero
+Jacobian determinant if and only if $\mu\in\C^\times$, i.e.\ $\Jac\bF=\mu\Lambda^2$ with
+$\mu\in\C^\times$. $Y^\circ_{1,2,d}$ consists of the maps with $\deg A\le d_1$, $\deg B\le d_2$,
+$1\le\deg\Lambda\le d_3$ and $\mu\in\C^\times$, modulo diagonal scalings \cite[\S8]{Sh}.
+
+\begin{definition}
+Graded maps $F,F'$ are \emph{$\Gs$-equivalent} if $F'=\Psi\circ F\circ\Phi^{-1}$ for
+equivariant polynomial automorphisms $\Phi,\Psi$ of $\C^3$ (the action of the group $\Gs$ of
+\cite[\S8.7]{Sh}, \cite{KS}).
+\end{definition}
+
+\begin{lemma}[{\cite[Lemma~5.1]{KS}}]\label{lem:descent}
+If $F'=\Psi\circ F\circ\Phi^{-1}$, then $\Phi,\Psi$ induce polynomial automorphisms
+$\bar\varphi,\bar\psi$ of $\C^2_{u,v}$ fixing $O=(0,0)$, and $\bF'=\bar\psi\circ\bF\circ\bar\varphi^{-1}$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:graded}, $\Phi=(x_1a,x_1^{-1}b,x_1^{-2}c)$ with $b\in(u,v)$, $c\in(u^2,v)$; it induces
+$\bar\varphi=(ab,a^2c)$, and $\Phi^{-1}$ induces the inverse. As $b(O)=c(O)=0$,
+$\bar\varphi(O)=O$. The same holds for $\Psi$.
+\end{proof}
+
+For a dominant polynomial map $f\colon\C^2\to\C^2$ with finite generic fibres, the
+\emph{non-properness set} $S_f$ is the set of target points with no neighbourhood $U$ such that
+$f^{-1}(U)\to U$ is proper \cite{Je}; $S_{\psi\circ f\circ\varphi^{-1}}=\psi(S_f)$ for
+automorphisms $\varphi,\psi$. The \emph{geometric degree} is the number of points of a general
+fibre. Both are invariants of $\Gs$-equivalence by Lemma~\ref{lem:descent} (for the geometric
+degree of $F$ see the argument at the end of Section~\ref{sec:lift}).
+
+We shall use twice the following argument.
+
+\begin{lemma}\label{lem:Sgen}
+Let $\bF\colon\C^2\to\C^2$ be dominant of degree $n$ with $\Jac\bF=\mu\Lambda^2$, $\mu\in\C^\times$, and assume
+$\bF(\{\Lambda=0\})=\{O\}$. Let $\Sigma$ be a closed curve through $O$ such that over every point
+outside $\Sigma$ the fibre has $n$ points, and over every point of $\Sigma\setminus\{O\}$ fewer than
+$n$ points. Then $S_{\bF}=\Sigma$.
+\end{lemma}
+\begin{proof}
+Off $\Sigma$ the fibres lie in $\{\Lambda\ne0\}$, where $\bF$ is \'etale. By Zariski's main theorem,
+over $\C^2\setminus\Sigma$ the map factors as an open immersion followed by a finite map to the
+normal target, whose fibres have at most $n$ points; since the fibres of $\bF$ already have $n$
+points, $\bF$ is finite over $\C^2\setminus\Sigma$. If $\bF$ were finite over a neighbourhood $U$
+of a point of $\Sigma\setminus\{O\}$, it would be finite and \'etale over $U\setminus\{O\}$, with
+locally constant fibre cardinality $n$, a contradiction. So $\Sigma\setminus\{O\}\subset S_{\bF}$,
+and $S_{\bF}$ is closed.
+\end{proof}
+
+\section{Gallagher's family: proof of Theorem~A}\label{sec:gal}
+
+\subsection{The maps}
+We follow \cite[\S\S1--2]{Ga}, in our coordinates. Let $p\in\C[w]$, $\deg p=d\ge2$, $p(0)=0$,
+$c=-p(1)\ne0$, $\int_0^1p=0$, $q$ with $cq'=wp'$, $q(0)=0$, $\kappa=p'(1)/c\ne-2$,
+$a=-(1+\kappa)/(2+\kappa)$, $b\ne0$. Put $\vartheta=1+u$, $\gamma=1+au+bv$, $w=\vartheta\gamma$ and
+\[
+  \Lambda=\gamma,\qquad B=c+p(w)/\gamma,\qquad A=\vartheta+q(w)/\gamma^2 ,
+\]
+and let $F_{p,b}$ be \eqref{eq:graded}; its Jacobian determinant is $-bc$ (with the orientation of \eqref{eq:graded}; cf.\ \cite{Ga}). Since
+$cq=wp-R$ one has $q(1)=-1$. The quotient map is
+\begin{equation}\label{eq:Gq}
+  \bF_p=(B\Lambda,A\Lambda^2)=H_p\circ \varpi\circ\sigma,\qquad H_p(w,\gamma)=(c\gamma+p(w),\ w\gamma+q(w)),
+\end{equation}
+with $\sigma(u,v)=(\vartheta,\gamma)$ an affine isomorphism, $\sigma(O)=(1,1)$, and
+$\varpi(\vartheta,\gamma)=(\vartheta\gamma,\gamma)$. We write $(P,Q)$ for the target coordinates. The
+normalizations of \cite{Ga} and of Ju \cite[(2.5)--(2.8)]{Ju2} agree (Ju excludes $\kappa=-2$ and
+takes $b=-1$).
+
+\emph{Inverse equation} \cite[(3)]{Ga}: with $f_{P,Q}(w)=R(w)-wP+cQ$, which has degree $d+1$,
+\[
+  f_{P,Q}(w)=R-w(c\gamma+p)+c(w\gamma+q)=0,\qquad f'_{P,Q}(w)=p(w)-P=-c\gamma
+\]
+at $(P,Q)=H_p(w,\gamma)$. So $\varpi$ maps $\{\gamma\ne0\}$ isomorphically onto itself, and the points of
+$\bF_p^{-1}(P,Q)$ with $\gamma\ne0$ correspond to the simple roots $w$ of $f_{P,Q}$, with
+$\gamma=(P-p(w))/c$. The line $\{\gamma=0\}$ is mapped to $O$.
+
+\subsection{Basic facts}
+\begin{lemma}\label{lem:Gbasic}
+Let $p$ be a Gallagher seed of degree $d$.
+\begin{enumerate}
+\item The fibre over $O$: $f_{0,0}=R$; $w=0$ is a double root (on the line $\gamma=0$); the other
+points correspond to the nonzero roots of $R/w^2$, and the origin of the source is $w=1$.
+\item $S_{\bF_p}=\Gamma_p:=\{(p(e),q(e))\}$, $\Gamma_p(0)=O$, $\Gamma_p'(e)=p'(e)(1,e/c)$.
+$\Gamma_p$ is birational onto its image and singular at the images of the roots of $p'$; in
+particular $\Gamma_p$ is a singular curve. $\Gamma_p^{-1}(O)=\{0\}$ if and only if (G2) holds.
+\item (Transport) For $\rho,\nu\ne0$ let $p_2(w)=\nu p(\rho w)$, $c_2=-p_2(1)$, $k=c_2/(\nu c)$. Then
+\[
+  H_{p_2}=\operatorname{diag}\bigl(\nu,\ \nu c/(\rho c_2)\bigr)\circ H_p\circ(w,\gamma\mapsto\rho w,k\gamma),
+\]
+$R_2(w)=(\nu/\rho)R(\rho w)$, and $p_2$ satisfies $\int_0^1p_2=0$ if and only if $R(\rho)=0$.
+\item For every seed, the monodromy group of the roots of $f_{P,Q}$ over the complement of
+$\Gamma_p$ is $S_{d+1}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) $R(0)=R'(0)=0$; $\sigma(O)=(1,1)$ maps to $w=1$, and $R(1)=0$.
+(2) $f$ has a multiple root iff $P=p(w)$ and $cQ=wp(w)-R(w)=cq(w)$. Off $\Gamma_p$ the fibre has
+$d+1$ points; over $\Gamma_p\setminus\{O\}$ fewer. Lemma~\ref{lem:Sgen} applies
+($\Jac\bF_p=\mu\gamma^2$ with $\mu\in\C^\times$ by \eqref{eq:mu}, as $F_{p,b}$ is Keller). Along the curve,
+$dq/dp=q'(e)/p'(e)=e/c$, so $e=c\,dq/dp$ lies in the function field $\C(p(e),q(e))$ of the image:
+$\Gamma_p$ is birational onto its image. At a root of $p'$
+the derivative of the (birational) parametrization vanishes, so the image point is singular; $p'$
+has a root as $d\ge2$. Finally $\Gamma_p(e)=O$ iff $p(e)=0$ and $q(e)=0$, i.e.\ $p(e)=R(e)=0$.
+(3) $H_p(\rho w,k\gamma)=(ck\gamma+p(\rho w),\ \rho kw\gamma+q(\rho w))$; multiplying the first
+component by $\nu$ gives $c_2\gamma+p_2(w)$. The polynomial $q_2$ with $c_2q_2'=wp_2'$ is
+$q_2(w)=\frac{\nu c}{\rho c_2}q(\rho w)$ (differentiate), and $\frac{\nu c}{\rho c_2}\rho k=1$. The
+formula for $R_2$ is a substitution.
+(4) Fix a general $P$. The critical points of $R(w)-Pw$ are the $d$ simple roots $w_i(P)$ of
+$p(w)=P$, with critical values $V_i=R(w_i)-Pw_i$ and $dV_i/dP=-w_i$. If $V_i\equiv V_j$ then
+$w_i\equiv w_j$; so for general $P$ the critical values are distinct and the critical points are
+nondegenerate. On the line $P=\text{const}$, $f=0$ is the equation $R(w)-Pw=-cQ$: the cover is
+irreducible ($f$ is linear in $Q$), hence its monodromy is transitive, and it is generated by
+transpositions; so it is $S_{d+1}$, and the monodromy over the plane contains it.
+\end{proof}
+
+The identity (3) was also checked with $\rho,\nu,c$ symbolic for $d=3,4,5$, and in these examples
+all $d-1$ markings were admissible (computer check).
+
+\subsection{Fixed curves of plane automorphisms}
+\begin{lemma}\label{lem:fixed}
+Let $\psi\ne\mathrm{id}$ be a polynomial automorphism of $\C^2$. Every one-dimensional irreducible
+component of $\Fix(\psi)$ is smooth.
+\end{lemma}
+\begin{proof}
+By Friedland--Milnor \cite{FM} (see \cite[Thm.~0.1]{Be}), $\psi$ is conjugate to an affine map, an
+elementary map $(x,y)\mapsto(\alpha x+\beta,\ \delta y+f(x))$, or a composition of generalized
+H\'enon maps; conjugation preserves smoothness. A composition of generalized H\'enon maps has
+finitely many fixed points \cite[Thm.~2.1]{Be}. For an affine map the fixed set is an affine
+subspace. For an elementary map: if $\alpha\ne1$, then $x=\beta/(1-\alpha)$ and the fixed set is a
+point, empty, or the line $x=\beta/(1-\alpha)$; if $\alpha=1$ and $\beta\ne0$, it is empty; if $\alpha=1$, $\beta=0$, it is the graph $y=f(x)/(1-\delta)$ when $\delta\ne1$, and when
+$\delta=1$ it is the union of the lines $x=x_0$ with $f(x_0)=0$ (as $\psi\ne\mathrm{id}$, $f\ne0$).
+\end{proof}
+
+\subsection{Proof of Theorem~A}
+\emph{The set $U_d$.} $V_d$ is a vector space, hence irreducible. The admissible seeds form an
+open subset of $V_d$ (the conditions $d=\deg p$, $c\ne0$, $\kappa\ne-2$ are open), which is nonempty
+for every $d\ge2$ by \cite{Ga}; (G1) and (G2) are open conditions. So $U_d$ is open and dense as
+soon as (G1) and (G2) each hold at some point of $V_d$. (G1): given $a_1,\dots,a_{d-1}$ with
+$\prod a_i\ne0$, put $p_t'=\prod(w-ta_i)$, $p_t(0)=0$; the condition
+$\int_0^1p_t=\int_0^1(1-\tau)p_t'(\tau)d\tau=0$ is a polynomial equation in $t$ of degree $d-1$
+with constant term $1/(d(d+1))$ and leading coefficient $(-1)^{d-1}\prod a_i/2$, hence has a root
+$t\ne0$, and $p_t\in V_d$ has degree $d$ with the roots $ta_i$ of $p_t'$; for $a_i$ chosen without
+rotational symmetry, (G1) holds at $p_t$. (We do not claim that $p_t$ is admissible, so we do not
+claim that every configuration of cusps is carried by a Gallagher seed.) (G2): for $d=2$,
+$V_2=\C(2w-3w^2)$ (Alp\"oge's seed), and $p$ and $R=w^2-w^3$ have the nonzero roots $2/3$ and $1$:
+(G2) holds. For $d\ge3$ (sketch): perturb $2w-3w^2$ by $\varepsilon(w^d-2w/(d+1))\in V_d$; the large
+roots of $p$ and of $R$ have absolute values of order $(3/\varepsilon)^{1/(d-2)}$ and
+$((d+1)/\varepsilon)^{1/(d-2)}$, the small ones are near $\{0,2/3\}$ and $\{0,0,1\}$, so the only
+common root is $0$. (Computer check: $\operatorname{res}(p/w,R/w^2)\ne0$ in examples with
+$d=3,4,5$.)
+
+\emph{($\Leftarrow$)} Replacing $p$ by $\nu p$ multiplies $c$ by $\nu$ and leaves $q,\kappa,a,A,\Lambda$
+unchanged and multiplies $B$ by $\nu$: a diagonal automorphism of the target. Replacing $b_1$ by
+$b_2$ is the source scaling $x_3\mapsto(b_1/b_2)x_3$.
+
+\emph{($\Rightarrow$)} Let $\Psi\circ F_{p_1,b_1}=F_{p_2,b_2}\circ\Phi$. By Lemma~\ref{lem:descent},
+$\bar\psi\circ\bF_1=\bF_2\circ\bar\varphi$ with $\bar\varphi(O)=\bar\psi(O)=O$, and by
+Lemma~\ref{lem:Gbasic}(2) $\bar\psi(\Gamma_1)=\Gamma_2$.
+
+(a) On the normalizations, $\bar\psi\circ\Gamma_1=\Gamma_2\circ\ell$ with $\ell$ affine. By (G2),
+$\Gamma_i^{-1}(O)=\{0\}$, so $\ell(w)=\lambda w$. From
+$\Gamma_1'(w)=\lambda\,(d\bar\psi)^{-1}\Gamma_2'(\lambda w)$, the order of vanishing of $\Gamma_1'$ at
+$w$ equals that of $\Gamma_2'$ at $\lambda w$, i.e.\ the roots of $p_1'$ and $p_2'$ correspond
+with multiplicities under $w\mapsto\lambda w$. Both have degree $d-1$ (the geometric degree
+$d+1$ is an invariant), so $p_2'(w)=\mu p_1'(w/\lambda)$ and $p_2(w)=\nu p_1(\rho w)$ with
+$\rho=1/\lambda$. Since $p_2$ is a seed, $R_1(\rho)=0$ by Lemma~\ref{lem:Gbasic}(3).
+
+(b) By Lemma~\ref{lem:Gbasic}(3), $\bF_2=L\circ H\circ \varpi\circ\sigma_2'$ with $H=H_{p_1}$, $L$ linear
+diagonal, and $\sigma_2'$ affine; indeed $(w,\gamma)\mapsto(\rho w,k\gamma)$ composed with $\varpi$
+equals $\varpi$ composed with $(\vartheta,\gamma)\mapsto(\rho\vartheta/k,k\gamma)$, and
+$\varpi\circ\sigma'_2(O)=(\rho,k)$. Put $\psi'=L^{-1}\circ\bar\psi$. Then
+\[
+  \psi'\circ(H\circ \varpi\circ\sigma_1)=(H\circ \varpi\circ\sigma_2')\circ\bar\varphi,\qquad \psi'(O)=O,
+  \qquad\psi'(\Gamma)=\Gamma,
+\]
+$\Gamma=\Gamma_{p_1}$. As in (a), $\psi'\circ\Gamma=\Gamma\circ\ell'$, $\ell'(w)=\lambda'w$, and the
+multiset of roots of $p_1'$ is invariant under $w\mapsto\lambda'w$. By (G1), $\lambda'=1$:
+$\psi'$ is the identity on $\Gamma$.
+
+(c) $\Gamma$ is a singular irreducible curve (Lemma~\ref{lem:Gbasic}(2)) contained in
+$\Fix(\psi')$. If $\psi'\ne\mathrm{id}$, $\Gamma$ would be a one-dimensional component of
+$\Fix(\psi')$, contradicting Lemma~\ref{lem:fixed}. So $\psi'=\mathrm{id}$.
+
+(d) Now $H\circ \varpi\circ\sigma_1=H\circ \varpi\circ\sigma_2'\circ\bar\varphi$. Over a general target point
+$y\notin\Gamma$ both sides have the same fibre in the coordinates $(w,\gamma)$, namely the $d+1$
+simple roots of $f_y$; so $\chi=(\varpi\circ\sigma_2'\circ\bar\varphi)\circ(\varpi\circ\sigma_1)^{-1}$ is a
+deck transformation of the connected covering of $\C^2\setminus\Gamma$ defined by these roots
+(on a dense open set). Deck transformations commute with the monodromy group $S_{d+1}$
+(Lemma~\ref{lem:Gbasic}(4)), whose centralizer is trivial as $d+1\ge3$. So $\chi=\mathrm{id}$:
+$w$ agrees, hence $\gamma=(P-p(w))/c$ agrees, and since $\varpi$ is injective on $\{\gamma\ne0\}$,
+$\sigma_2'\circ\bar\varphi=\sigma_1$ on a dense open set, hence everywhere. At $O$:
+$m\sigma_2'(O)=(\rho,k)$ and $m\sigma_1(O)=(1,1)$, so $\rho=1$ and $p_2=\nu p_1$.
+
+\emph{Consequences.} The family $(p,b)$, $p\in U_d$, has $d$ parameters, and the orbits correspond
+to $U_d/\C^\times\subset\mathbb P(V_d)$. For $p\in U_d$ the seeds with the same cusp class are
+$p_\rho(w)=\nu p(\rho w)$ with $R(\rho)=0$, $\rho\ne0$; by (G1), $p_\rho$ is proportional to $p$
+only for $\rho=1$, so the $d-1$ markings give distinct orbits. \qed
+
+\begin{remark}
+The proof uses only that $\bar\varphi,\bar\psi$ are automorphisms of the plane fixing $O$; the
+classification therefore holds for this larger equivalence of quotient maps. The marking is
+separated without the monodromy of the covering $\bF^{-1}(\Gamma)\to\Gamma$ (of degree $d-1$),
+which would fail for $d=3$, where $S_2$ has nontrivial centralizer. For seeds with rotational
+symmetry ($p'(w)=w^jf(w^k)$), $\lambda'$ can be a nontrivial root of unity and $\psi'$ may be
+nontrivial; we have not studied this case.
+\end{remark}
+
+\section{The seeds of the second family}\label{sec:seeds}
+
+\emph{Convention.} For the second family we keep the letters of \cite{M}: the seed pair is $(p,q)$,
+the quotient map is $\bF=(B\Lambda,A\Lambda^2)=(q,p)\circ\sigma$, and the target coordinates are
+written $(Q,P)$ in this order, so $Q=B\Lambda$, $P=A\Lambda^2$. (For Gallagher's family in
+Section~\ref{sec:gal} the first target coordinate $B\Lambda$ was called $P$.) When we speak of the
+seed map we write its values as $(P,Q)=(p,q)$.
+
+From now on $p,q$ denote the seed pair of \cite{M}. For $h\in\C[s]$ and $c\in\C[w]$ with
+$c(0)=c'(0)=0$ let $g=sh$, $s=zy$, $w=yh(s)$, $p=s+c(w)$,
+$q=z+\int_0^w\frac{c'(\tau)}{\tau}g'(p-c(\tau))d\tau$. Then $p,q\in\C[z,y]$ and
+$\{p,q\}=p_yq_z-p_zq_y=z$ \cite[Prop.~2.1]{M}. With $r(W,P)=\int_0^W\frac{c'(\tau)}\tau g'(P-c(\tau))d\tau$
+and $F_{P,Q}(W)=g(P-c(W))-WQ+W\,r(W,P)$ one has $F_{p,q}(w)=0$, $F'_{P,Q}(W)=r(W,P)-Q$ and
+$F'_{p,q}(w)=-z$ \cite[\S1]{M}.
+
+\begin{lemma}\label{lem:fibre}
+The map $(z,y)\mapsto w=yh(zy)$ is a bijection from the points with $z\ne0$, $p=P$, $q=Q$ onto the
+simple roots of $F_{P,Q}$, with inverse $W\mapsto(z,y)=(-F'_{P,Q}(W),\,(P-c(W))/z)$. $F_{P,Q}$ has
+a multiple root if and only if $(P,Q)=(c(W)+s_i,\,r(W,c(W)+s_i))$ for some $W$ and some root $s_i$
+of $g$.
+\end{lemma}
+\begin{proof}
+If $z\ne0$, $w$ is a simple root. Conversely, for a simple root $W$ put $z=Q-r(W,P)\ne0$,
+$s=P-c(W)$, $y=s/z$; then $F(W)=0$ reads $g(s)=Wz$, so $yh(s)=g(s)/z=W$, hence $p=P$, $q=Q$. A
+multiple root has $Q=r(W,P)$ and then $g(P-c(W))=0$.
+\end{proof}
+
+From now on $c=w^2$. Then $r(W,P)=\int_0^W2g'(P-\tau^2)d\tau$ is odd in $W$ and
+\begin{equation}\label{eq:F00}
+  F_{0,0}(W)=\sum_kg_k(-W^2)^k\Bigl(1-\frac{2k}{2k-1}\Bigr)=-\gt(-W^2);
+\end{equation}
+the leading coefficient of $F_{P,Q}$ is $g_m(-1)^{m+1}/(2m-1)$, so $\deg_WF_{P,Q}=2m$. A nonzero
+simple root $s_\star$ of $\gt$ and $W_0^2=-s_\star$ give the \emph{base point}
+$z_0=-F'_{0,0}(W_0)=-2W_0\gt'(s_\star)\ne0$, $y_0=s_\star/z_0$, $\eta_0=y_0/z_0=s_\star/z_0^2$, over
+$(P,Q)=(0,0)$.
+
+\begin{remark}
+For general $c$, $F_{0,0}(W)=-W\int_0^Wg(-c(\tau))\tau^{-2}d\tau$. For $g=s^k$ (the cyclic cones of
+\cite{KS}) its vanishing at the marked point is the second lifting condition of \cite{KS}. Our
+family requires $g'(0)\ne0$ and does not contain the cyclic cones; for $h=1$ it is the seed of
+Gallagher's family, with the roles of the coordinates exchanged (we have not matched constants).
+\end{remark}
+
+\section{The lift: proof of Proposition~\ref{prop:exist}}\label{sec:lift}
+
+Let $(g,s_\star)\in\mathcal I_m$, $W_0^2=-s_\star$. Substituting $(z,y)=(\gamma,\gamma\eta)$, so that
+$s=\gamma^2\eta$ and $w=\gamma\,\eta h(\gamma^2\eta)$, we get $p=\gamma^2E_2$, $q=\gamma E_1$ with
+\begin{equation}\label{eq:E}
+  E_2=\eta+\eta^2h(\gamma^2\eta)^2,\qquad
+  E_1=1+\sum_{a,j}c_{a,j}\,P^a\gamma^{2j}\bigl(\eta h(\gamma^2\eta)\bigr)^{2j+1},
+\end{equation}
+where $P=\gamma^2E_2$ and $r(W,P)=\sum c_{a,j}P^aW^{2j+1}$. Both are polynomials, and
+\[
+  \partial_\gamma E_2=4\gamma\eta^3hh'(\gamma^2\eta),\qquad
+  \partial_\eta E_2=1+2\eta h^2+2\eta^2\gamma^2hh'(\gamma^2\eta).
+\]
+At $(z_0,\eta_0)$,
+$\gamma^2\eta=s_\star$, $h(s_\star)\ne0$, $h'(s_\star)\ne0$, $\eta_0z_0\ne0$, so $\partial_\gamma E_2\ne0$. Put
+\[
+  a=-\frac{\partial_\eta E_2}{\partial_\gamma E_2}(z_0,\eta_0),\quad
+  \Lambda=z_0+a\,u+v,\quad \eta=\eta_0+u,\quad A=E_2(\Lambda,\eta),\quad B=E_1(\Lambda,\eta),
+\]
+let $F_{g,W_0}$ be \eqref{eq:graded} and $\sigma(u,v)=(\Lambda,\Lambda\eta)$. Then
+\begin{equation}\label{eq:quot}
+  \bF=(B\Lambda,\ A\Lambda^2)=(q,p)\circ\sigma ,
+\end{equation}
+and $\sigma$ maps $\{\Lambda\ne0\}$ isomorphically onto $\{z\ne0\}$ and $\{\Lambda=0\}$ to $(0,0)$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:exist}]
+\emph{Graded.} At $u=v=0$ we are at the base point, over $(0,0)$; so $A(O)=B(O)=0$, and
+$\partial_uA(O)=a\partial_\gamma E_2+\partial_\eta E_2=0$; thus $A\in(u^2,v)$, $B\in(u,v)$.
+
+\emph{Keller.} $\Jac_{(z,y)}(q,p)=\{p,q\}=z$ and
+$\det D\sigma=\det\begin{pmatrix}a&1\\a\eta+\Lambda&\eta\end{pmatrix}=-\Lambda$, so
+$\{B\Lambda,A\Lambda^2\}=-\Lambda^2$, $\mu=-1$ by \eqref{eq:mu}, and $F_{g,W_0}$ is Keller by
+\cite[Thm.~8.3]{Sh}. (Computer check: $\mu=-1$ for $m=2,\dots,7$; for $m=2$ the $3\times3$
+Jacobian determinant is $-1$.)
+
+\emph{Box.} $\deg E_2\le2+6(m-1)$. A term of $E_1$ has degree
+$a(6m-2)+2j+(2j+1)(3m-2)=(a+j)(6m-2)+3m-2$ with $a+j\le m-1$.
+
+\emph{Nonemptiness.} $I_m=\{\gt(s_\star)=0,\ s_\star\ne0\}$ is a vector bundle of rank $m-1$ over
+$\C^\times$, irreducible of dimension $m$; the conditions are open. On the fibre $s_\star=-1$, in the
+coordinates $(g_1,g_2)$, the forms $\gt(-1)=(-1,\tfrac13,\dots)$, $\gt'(-1)=(1,-\tfrac23,\dots)$,
+$g(-1)=(-1,1,\dots)$, $h'(-1)=(0,1,\dots)$, $g_1$ and $g_m$ are not proportional to $\gt(-1)$, so
+none vanishes on $\{\gt(-1)=0\}$. The projection $I_m\to\{g_1g_m\ne0\}$ is surjective ($\gt/s$ has
+degree $m-1\ge1$ and nonzero constant term), so $g$ has distinct roots on a nonempty open subset.
+
+\emph{Geometric degree and non-properness.} Let $\Sigma$ be as in Lemma~\ref{lem:S}. Off $\Sigma$,
+$F_{P,Q}$ has $2m$ simple roots, giving $2m$ points of the fibre of $\bF$, all with $\Lambda\ne0$;
+on $\Sigma\setminus\{O\}$ fewer. For $F$: if $X_1\ne0$ and $(X_1X_2,X_1^2X_3)\notin\Sigma$, each of
+the $2m$ points $(u,v)$ gives exactly one preimage $x_1=X_1/\Lambda(u,v)$, $x_2=u/x_1$,
+$x_3=v/x_1^2$, and there are no others ($x_1\Lambda=X_1\ne0$). So $F$ and $\bF$ have geometric
+degree $2m$ (computer check for $m=2$: a fibre of $\bF$ has length $4$). The rest is
+Lemma~\ref{lem:S}.
+\end{proof}
+
+\begin{example}
+For $m=3$, $g=s(s-1)(s-t)$, the condition $\gt(-W_0^2)=0$ is $t=-X_0(3X_0+5)/(5(X_0+3))$,
+$X_0=W_0^2$. For $W_0=1,2,\tfrac12,3$ the base points are $(-\tfrac65,\tfrac56)$,
+$(-\tfrac{144}7,\tfrac7{36})$, $(-\tfrac{21}{208},\tfrac{52}{21})$, $(-126,\tfrac1{14})$, and the
+box is $(14,39,1)$, also over $\mathbb Q(W_0)$ (computer check). For $m=2$, $g=s(s+3)$, $W_0=3$: base
+point $(18,-\tfrac12)$, box $(8,14,1)$, $\Lambda=18+432u+v$.
+\end{example}
+
+\section{Non-properness set and an invariant}\label{sec:inv}
+
+For a root $s_i$ of $g$ let $g(s_i+x)=\sum a_k^{(i)}x^k$ and
+\[
+  \rho_i(X)=2\int_0^1g'(s_i+X(1-\sigma^2))d\sigma=\sum_{k=0}^{m-1}\beta_k(k+1)a^{(i)}_{k+1}X^k,\qquad
+  \beta_k=2\int_0^1(1-\sigma^2)^kd\sigma\ne0,
+\]
+so $r(W,W^2+s_i)=W\rho_i(W^2)$. In the target coordinates $(Q,P)=(B\Lambda,A\Lambda^2)$ put
+$\Lambda_i(W)=(W\rho_i(W^2),\,W^2+s_i)$. $\Lambda_0$ is the curve of the root $s=0$ of $g$ (not of
+$s_\star$); $\rho_0(X)=\sum\beta_k(k+1)g_{k+1}X^k$, $\rho_0(0)=2g_1\ne0$, $\deg\rho_0=m-1$.
+
+\begin{lemma}\label{lem:S}
+$S_{\bF}=\Sigma:=\bigcup_i\Lambda_i$, and the $\Lambda_i$ are $m$ distinct irreducible closed curves.
+\end{lemma}
+\begin{proof}
+The first claim is Lemma~\ref{lem:Sgen} with Lemma~\ref{lem:fibre}. $\Lambda_i$ is the image of a
+finite map, closed and irreducible, inside $\{Q^2=f_i(P)\}$, $f_i(P)=(P-s_i)\rho_i(P-s_i)^2$. As
+$\rho_i(0)=2g'(s_i)\ne0$, $P=s_i$ is the only root of $f_i$ of odd multiplicity; so $Q^2-f_i$ is
+irreducible, equals $\Lambda_i$, and determines $s_i$.
+\end{proof}
+
+\begin{lemma}\label{lem:O}
+$\Lambda_0$ is the unique component of $S_{\bF}$ through $O$ whose germ at $O$ is irreducible.
+\end{lemma}
+\begin{proof}
+$\Lambda_0(W)=O$ only for $W=0$, where $\Lambda_0'(0)=(\rho_0(0),0)\ne0$. For $i\ne0$,
+$\Lambda_i(W)=O$ forces $W^2=-s_i\ne0$, and then $\pm W$ both map to $O$; as $P$ determines $W$ up
+to sign, the parametrization is generically injective and these are two branches.
+\end{proof}
+
+\begin{theorem}\label{thm:inv}
+If $(g,s_\star)\in\mathcal I_m$, $(g',s_\star')\in\mathcal I_{m'}$ and $F_{g,W_0}\sim F_{g',W_0'}$, then
+$m=m'$, $\bar\psi(\Lambda_0)=\Lambda_0'$ with $W\mapsto\ell W$ on parameters,
+$\rho_0'(X)=\epsilon\rho_0(X/\ell^2)$, and $g'(s)=\epsilon\ell^2g(s/\ell^2)$, for some $\ell,\epsilon\in\C^\times$.
+\end{theorem}
+\begin{proof}
+The geometric degree gives $m=m'$. By Lemmas~\ref{lem:descent} and~\ref{lem:O},
+$\bar\psi(\Lambda_0)=\Lambda_0'$, and the induced affine map of normalizations fixes $0$ (the only
+parameter over $O$): $W\mapsto\ell W$. $\Lambda_0$ is immersed, and its singular points are
+$\Lambda_0(W)=\Lambda_0(-W)$ with $W^2=X_k$ a root of $\rho_0$ ($X_k\ne0$). There both branches are
+graphs over $P$ with $Q$-difference $2W\rho_0(W^2)$, so the intersection multiplicity equals the
+multiplicity of $X_k$, which $\bar\psi$ preserves. Hence the root divisor of $\rho_0'$ is that of
+$\rho_0$ moved by $X\mapsto\ell^2X$; both have degree $m-1$, so
+$\rho_0'(X)=\epsilon\rho_0(X/\ell^2)$, and comparing coefficients
+$g'_j=\epsilon\ell^2\ell^{-2j}g_j$.
+\end{proof}
+
+\begin{remark}
+For $m=3$ and $g=s(s-1)(s-t)$ each component carries the invariant
+$I(\Lambda_i)=(X_1+X_2)^2/(X_1X_2)=\tfrac53g''(s_i)^2/(g'(s_i)g''')$ of its four singular
+parameters; $I_0+I_1+I_t=10$ and $I_0I_1I_t=-\tfrac{1000}{729}\cdot\tfrac{j(t)-1728}{64}$ with $j$ the
+$j$-invariant of $y^2=g(s)$ (symbolic computer check; by hand from
+$j-1728=64(t+1)^2(t-2)^2(2t-1)^2/(t^2(t-1)^2)$).
+\end{remark}
+
+\section{The scalings: Theorem~B(1)}\label{sec:scal}
+
+\begin{proposition}\label{prop:scal}
+Let $\tilde g(s)=\mu g(\lambda s)$, choose $\sqrt\lambda$, $\alpha=1/(\mu\sqrt\lambda)$,
+$\beta=\mu\lambda^{3/2}$ ($\alpha\beta=\lambda$). Then: (1) under $z=\alpha Z$, $y=\beta Y$,
+$\tilde p=p/\lambda$, $\tilde q=q/\alpha$; (2) the associated polynomial is $\mu\gt(\lambda s)$,
+$\tilde s_\star=s_\star/\lambda$, $\tilde W_0=W_0/\sqrt\lambda$, base point $(z_0/\alpha,y_0/\beta)$; (3)
+with $\varphi(u,v)=((\alpha/\beta)u,v/\alpha)$: $\tilde A\circ\varphi=(\alpha^2/\lambda)A$,
+$\tilde B\circ\varphi=B$, $\tilde\Lambda\circ\varphi=\Lambda/\alpha$. Hence
+$\tilde F\circ\Phi=\Psi\circ F$ with $\Phi=(x_1,(\alpha/\beta)x_2,x_3/\alpha)$,
+$\Psi=\operatorname{diag}(1/\alpha,1,\alpha^2/\lambda)$.
+\end{proposition}
+\begin{proof}
+(1) $\tilde s=s/\lambda$, $\tilde h(s)=\mu\lambda h(\lambda s)$, so
+$\tilde w=(\mu\lambda/\beta)w=\lambda^{-1/2}w$ and $\tilde p=p/\lambda$. From
+$\tilde g'(x)=\mu\lambda g'(\lambda x)$ and $\tau=\sigma/\sqrt\lambda$,
+$\tilde r(\tilde w,\tilde p)=\int_0^{w/\sqrt\lambda}2\mu\lambda g'(p-\lambda\tau^2)d\tau=\mu\sqrt\lambda\,r(w,p)$;
+so $\tilde q=q/\alpha$. (2) $\tilde g_k=\mu\lambda^kg_k$. (3) With $\tilde\gamma=\gamma/\alpha$,
+$\tilde\eta=(\alpha/\beta)\eta$: $\tilde E_2=(\alpha^2/\lambda)E_2$, $\tilde E_1=E_1$; by the chain
+rule $\tilde a=(\beta/\alpha^2)a$, and then $\tilde z_0+\tilde a\tilde u+\tilde v=\Lambda/\alpha$,
+$\tilde\eta_0+\tilde u=(\alpha/\beta)\eta$ for $(\tilde u,\tilde v)=\varphi(u,v)$.
+\end{proof}
+
+Replacing $W_0$ by $-W_0$ replaces the base point by $(-z_0,-y_0)$ ($F_{0,0}$ is even); $E_2,E_1$
+are even in $\gamma$, so $a\mapsto-a$ and $(A',B',\Lambda')\circ\varphi=(A,B,-\Lambda)$ for
+$\varphi(u,v)=(u,-v)$: $F_{g,-W_0}\circ(x_1,x_2,-x_3)=\operatorname{diag}(-1,1,1)\circ F_{g,W_0}$.
+On the quotient target this is $(Q,P)\mapsto(-Q,P)$, acting on $\Lambda_0$ by $W\mapsto-W$. This
+proves Theorem~B(1). (Computer check: Proposition~\ref{prop:scal}(3) exactly for $m=2,3$,
+$\mu=3$, $\lambda=4$.)
+
+\section{Separating the marked root: Theorem~B(3)}\label{sec:mark}
+
+Along $\Lambda_0$ at parameter $d$, $W=d$ is a double root and
+\begin{equation}\label{eq:K}
+  F_{\Lambda_0(d)}(x)=(x-d)^2K(x,d),\qquad K=\int_0^12(1-\theta)\,g'(d^2-\tau^2)\,d\theta,\quad
+  \tau=d+(x-d)\theta,
+\end{equation}
+by Taylor's formula ($H(d,d)=\partial_xH(d,d)=0$, $\partial_x^2H=2g'(d^2-x^2)$). So
+$K=\sum g_kQ_k$, $Q_1=1$, $Q_2=-\frac13(x-d)(x+3d)$, $Q_3=\frac15(x-d)^2(x^2+4dx+5d^2)$,
+$Q_4=-\frac1{35}(x-d)^3(5x^3+25dx^2+47d^2x+35d^3)$ (computer check up to $k=5$). The coefficient of
+$x^{2m-2}$ is constant, so $D_g=\{K=0\}\to\C_d$ is finite of degree $n=2m-2$, and $D_g$ is
+birational over $\Lambda_0$ to $\bF^{-1}(\Lambda_0)\cap\{\Lambda\ne0\}$ (Lemma~\ref{lem:fibre}).
+Its monodromy group is a subgroup of $S_n$.
+
+\begin{lemma}\label{lem:irr}
+For $m=2$ ($g_1g_2\ne0$), and for $m\ge3$ and general $g$, $D_g$ is irreducible.
+\end{lemma}
+\begin{proof}
+For $m=2$, $K=g_1-\frac13g_2(x-d)(x+3d)$ is a smooth conic. For $m\ge3$,
+$[Q_1:\dots:Q_m]\colon\C^2\to\mathbb P^{m-1}$ has no base points ($Q_1=1$) and a $2$-dimensional
+image: in the affine chart $y_1=1$ it contains the functions $Q_2$ and $Q_3$; $Q_2$ is homogeneous
+of degree $2$ in $(x,d)$ and not constant, while $Q_3/Q_2^2=9(x^2+4dx+5d^2)/(5(x+3d)^2)$ is
+homogeneous of degree $0$ and not constant, so $Q_2$ and $Q_3/Q_2^2$ (a function of $x/d$ only) are
+algebraically independent; $D_g$ is the preimage of the hyperplane
+$\sum g_ky_k=0$, irreducible for a general hyperplane by Bertini's theorem \cite[Thm.~6.3]{Jo}.
+\end{proof}
+
+\begin{proposition}\label{prop:mono}
+For $m\ge3$ and general $g$ the monodromy group of $D_g\to\C_d$ is $S_{2m-2}$.
+\end{proposition}
+\begin{proof}
+Let $\Omega_m$ be the set of $g$ with $g_m\ne0$ for which $\Delta_g(d)=\operatorname{disc}_xK$ has
+the maximal degree in $d$ and the maximal number of distinct roots; it is Zariski open in the
+parameter space of $g$, hence connected. Over $\Omega_m$ the roots of $\Delta_g$ form a finite
+\'etale cover of $\Omega_m$ (constant number of distinct roots, none escaping to infinity as the
+leading coefficient does not vanish). Hence $\mathcal Y=\{(g,d):g\in\Omega_m,\ \Delta_g(d)\ne0\}\to
+\Omega_m$ is a locally trivial fibration with fibre $\C$ minus a fixed number of points, and
+$\{(g,d,x):K=0\}\to\mathcal Y$ is a finite \'etale cover (the leading coefficient of $K$ in $x$ is
+a nonzero constant, so no root escapes). The monodromy of the restriction to a fibre is therefore
+independent of $g\in\Omega_m$ up to conjugation. By Lemma~\ref{lem:irr} it is transitive.
+
+\emph{$m=3$} (exact computation). For general $g$,
+$\operatorname{disc}_xK=\frac{16}{151875}g_3(24g_3d^4+20g_2d^2+15g_1)R_3(d)$ with
+$R_3=2025g_1g_3^3d^4-450g_2^2g_3^2d^4+1620g_1g_2g_3^2d^2-345g_2^3g_3d^2+1296g_1^2g_3^2-360g_1g_2^2g_3+25g_2^4$;
+the first factor is proportional to $\rho_0(d^2)$. For $g=s+s^2+s^3$ it is
+$\frac{16}{151875}(24d^4+20d^2+15)(1575d^4+1275d^2+961)$, squarefree of degree $8$; so the $8$ local
+monodromies are transpositions, and a transitive subgroup of $S_4$ generated by transpositions is
+$S_4$.
+
+\emph{$m-1\to m$, $m\ge4$} (sketch). Let $g^\flat\in U_{m-1}$ and $g_\varepsilon=g^\flat+\varepsilon s^m$.
+For $|d|\le R$ ($R$ beyond the branch points of $g^\flat$) and small $\varepsilon$, by Rouch\'e
+$n-2$ roots stay near those of $K_{g^\flat}$ and two satisfy $x^2\approx-c'/(\varepsilon c_m)$,
+$c'=g^\flat_{m-1}(-1)^m/(2m-3)$, $c_m=(-1)^{m+1}/(2m-1)$, staying near $\pm C\varepsilon^{-1/2}$ ($C^2=-c'/c_m$)
+without being exchanged. So loops in the disc give $\mathrm{Sym}(F_0)\times\{1\}$, $F_0$ the small
+roots. The admissible $(g^\flat,\varepsilon)$ contain a Euclidean open set, so $g_\varepsilon$ can be
+taken in $\Omega_m$ and generic for Lemma~\ref{lem:irr}; its group $G$ is transitive and contains
+$\mathrm{Sym}(F_0)$. In the graph of transpositions of $G$, $F_0$ is complete, so (by
+vertex-transitivity) every vertex has degree $\ge n-3\ge3$; each large root has a neighbour in
+$F_0$; the graph is connected and $G=S_n$.
+\end{proof}
+
+For $m=3$, $|F_0|=2$ and the dihedral group of order $8$ would also be possible, hence the separate
+computation. Numerical path tracking gives $S_4$, $S_6$, $S_8$ for $m=3,4,5$ (consistency check).
+Since $K_{\mu g(\lambda\cdot)}(x,d)=\mu\lambda K_g(\sqrt\lambda x,\sqrt\lambda d)$, $\Omega_m$ is stable
+under the scalings. Let $\mathcal U_m=\{(g,s_\star)\in\mathcal I_m: g_2\ne0,\ g\in \Omega_m\}$ for $m\ge3$
+and $\mathcal U_2=\mathcal I_2$.
+
+\begin{proof}[Proof of Theorem~B]
+(1) is Section~\ref{sec:scal}, (2) is Theorem~\ref{thm:inv}. For (3) we may assume $g'=g$ by (1),
+(2). For $m=2$, $\gt/s$ is linear and $s_\star'=s_\star$. Let $m\ge3$. By Theorem~\ref{thm:inv},
+$\rho_0(X)=\epsilon\rho_0(X/\ell^2)$, i.e.\ $\rho_0(\ell^2X)=\epsilon\rho_0(X)$; the constant term gives $\epsilon=1$ and the linear term
+($g_2\ne0$) $\ell^2=1$. If $\ell=-1$, compose with the symmetry $W_0'\mapsto-W_0'$. So
+$\bar\psi|_{\Lambda_0}=\mathrm{id}$. Let $\sigma,\sigma'$ be as in \eqref{eq:quot} for the two
+base points. Since $\Jac\bF=-\Lambda^2$, $\bar\varphi$ maps $\{\Lambda=0\}$ to $\{\Lambda'=0\}$, and
+$\tau=\sigma'\circ\bar\varphi\circ\sigma^{-1}$ is an automorphism of $\{z\ne0\}$ with
+$(q,p)\circ\tau=\bar\psi\circ(q,p)$. On $D^\circ=(q,p)^{-1}(\Lambda_0)\cap\{z\ne0\}$,
+$(q,p)\circ\tau=(q,p)$. Every component of $D^\circ$ dominates $\Lambda_0$, and $D^\circ$ is
+birational to the irreducible $D_g$; so $\tau$ is, over a dense open subset of $\Lambda_0$, a deck
+transformation of a connected covering with monodromy $S_{2m-2}$, whose centralizer is trivial.
+Hence $\tau=\mathrm{id}$ on $D^\circ$. The base point $(z_0,y_0)$ lies on $D^\circ$ and
+$\tau(z_0,y_0)=\sigma'(O)=(z_0',y_0')$; so $s_\star=z_0y_0=s_\star'$. (Our notes use instead that $d=0$ is
+not a branch point; continuity makes this unnecessary.)
+
+For the final statement: the scalings act freely where $g_1g_2\ne0$, so
+$\dim\mathcal U_m/(\Gm)^2=m-2$; each class $[g]$ carries at most $m-1$ orbits.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~C]
+By Lemma~\ref{lem:Gbasic}(2) the quotient of a Gallagher map has $S=\Gamma_p$, one curve; by
+Lemma~\ref{lem:S} ours has $m\ge2$ components; the number is a $\Gs$-invariant by
+Lemma~\ref{lem:descent}.
+\end{proof}
+
+\section{Relation to the questions of Shaska, Kistner--Shaska and Ju}\label{sec:questions}
+
+\emph{Is $Y^\circ_{1,2,(4,3,1)}$ one orbit?} \cite[Rem.~8.13]{Sh}. Theorem~A gives one orbit among
+Gallagher maps with $N=3$, consistent with \cite[Thm.~8.5]{KS}; it does not address other points of
+the box. The second family does not meet it (its smallest box is $(8,14,1)$).
+
+\emph{When is $Y^\circ_{1,2,d}$ positive dimensional modulo the group?} The orbits of Gallagher
+maps of degree $N$ contain an injectively parametrized $(N-3)$-dimensional family; for $N=5$,
+inside $Y^\circ_{1,2,(8,7,1)}$, the class $\mathcal C$ contains an injectively parametrized
+$2$-dimensional family of orbits, and its seed space has dimension $2$ after scaling. For the boxes $d_m$ of the second family the orbit
+space contains an injectively parametrized $(m-2)$-dimensional family. We do not determine the
+dimension of $Y^\circ_{1,2,d}$ modulo $\Gs$ for any box; we do not know the boxes of Gallagher's
+seeds for $d\ge5$.
+
+\emph{Ju's Open problem (5)} \cite{Ju2}: at generic points of $\mathcal C$, for graded equivalence,
+the orbits are injectively parametrized by an open subset of $\mathbb P^2$ (Theorem~A with Ju's
+Theorem~A); non-generic seeds are not treated.
+
+\emph{Kistner--Shaska, Gao.} Theorems~A and~B are orbit classifications of the kind of
+\cite[Thm.~7.9]{KS}, in weight $(1,-1,-2)$ and in every geometric degree, where \cite[Thm.~3.18]{KS} has
+seed families without separation. Gao's remark \cite{Gao} on maps of the same geometric degree is
+answered for composite degrees by Yan's countable families \cite{Yan}; Theorems~A and~B add
+continuous families of pairwise inequivalent graded maps for every $N\ge4$ (Gallagher) and every
+even $N\ge6$ (second family).
+
+\emph{Not addressed.} Equivalence by non-graded polynomial automorphisms of $\C^3$; seeds outside
+(G1), (G2) or $\mathcal U_m$.
+
+\section{Computer checks}\label{sec:checks}
+
+Scripts for items 1, 3--7 are in the folder \texttt{scripts} accompanying this note (item 7 in
+\texttt{scripts/gallagher}); the Singular session of item 2 is kept with our working notes.
+\begin{enumerate}
+\item \texttt{gen.py} (Singular): random rational $g$, $g_1=1$, $W_0=1$, $g_m$ from $\gt(-1)=0$; for
+one example each with $m=2,\dots,7$: $\mu=-1$, $(\deg A,\deg B)$ equal to the bounds, $A\in(u^2,v)$,
+$B\in(u,v)$, degrees in $v$ equal to $(4(m-1),4m(m-1))$. Time: $29$\,s ($m=6$), $203$\,s ($m=7$).
+\item $m=3$, $g=s(s-1)(s-t)$ with $W_0$ symbolic (Singular over $\mathbb Q(W_0)$): $\deg A=14$,
+$\deg B=39$, ideal membership.
+\item \texttt{check\_jac.py}, \texttt{fibre\_m2.sing}: $m=2$, $g=s+3s^2$, $W_0=1$: the map is
+polynomial, $\det DF=-1$, $(\deg A,\deg B)=(8,14)$, and the fibre of $\bF$ over $(3/7,-5/11)$ has
+length $4$ and no point on $\Lambda=0$.
+\item \texttt{cov.py}: Proposition~\ref{prop:scal}(3) exactly for $m=2,3$.
+\item \texttt{kq.py}: $H_k=(x-d)^2Q_k$, $k\le5$, and the general $m=3$ discriminant;
+\texttt{base3.py}: squarefreeness for $g=(1,1,1),(1,-2,3)$.
+\item \texttt{mono.py}: numerical monodromy for $m=3,4,5$ (consistency only).
+\item Gallagher's family: the transport identity of Lemma~\ref{lem:Gbasic}(3) with $\rho,\nu,c$
+symbolic, admissibility of all markings, and $\operatorname{res}(p/w,R/w^2)\ne0$, in examples with
+$d=3,4,5$ (sympy).
+\end{enumerate}
+
+\begin{thebibliography}{99}
+\bibitem{Be} E. Bedford, \emph{Dynamics of polynomial automorphisms of $\C^2$}, lecture notes
+(2016), \url{https://www.math.stonybrook.edu/~ebedford/ClassNotesHenon.pdf} (Theorems 0.1 and 2.1).
+\bibitem{Dh} R. Dharkar, \emph{Rigidity of hyperbolically graded Keller maps in dimension three,
+with an application to graded potentials for the four-dimensional Hessian conjecture}, preprint,
+15 August 2026, \href{https://doi.org/10.5281/zenodo.21960105}{doi:10.5281/zenodo.21960105}.
+\bibitem{FM} S. Friedland and J. Milnor, \emph{Dynamical properties of plane polynomial
+automorphisms}, Ergodic Theory Dynam. Systems \textbf{9} (1989), 67--99.
+\bibitem{Ga} A. Gallagher, \emph{An infinite family of counterexamples to the Jacobian Conjecture
+in dimension three: every generic fiber degree $n\ge3$ occurs}, preprint, 20 July 2026,
+\href{https://doi.org/10.5281/zenodo.21479195}{doi:10.5281/zenodo.21479195}; source and notes in
+\url{https://github.com/algal/jacobianfun}.
+\bibitem{Gao} S. Gao, \emph{Counterexamples to the Jacobian conjecture in dimensions greater than
+two}, preprint, \href{https://arxiv.org/abs/2608.00222}{arXiv:2608.00222}.
+\bibitem{Je} Z. Jelonek, \emph{The set of points at which a polynomial map is not proper},
+Ann. Polon. Math. \textbf{58} (1993), 259--266.
+\bibitem{Jo} J.-P. Jouanolou, \emph{Th\'eor\`emes de Bertini et applications}, Progress in
+Mathematics 42, Birkh\"auser, Boston, 1983.
+\bibitem{Ju1} Z. Ju, \emph{A quadratic-transverse classification of $(1,-1,-2)$-graded Keller
+maps}, preprint, 20 September 2026,
+\href{https://doi.org/10.5281/zenodo.22858023}{doi:10.5281/zenodo.22858023}.
+\bibitem{Ju2} Z. Ju, \emph{Pointwise classification and nonreduced local structure of
+quartic-seed graded Keller maps}, preprint, 10 December 2026,
+\href{https://doi.org/10.5281/zenodo.25050487}{doi:10.5281/zenodo.25050487}.
+\bibitem{KS} K. Kistner and T. Shaska, \emph{Orbits and fields of definition for graded Keller
+maps}, preprint, 3 August 2026, \href{https://arxiv.org/abs/2608.02863}{arXiv:2608.02863}.
+\bibitem{M} A. Maeda, \emph{Polynomial maps of the plane whose Jacobian determinant is a
+coordinate function}, preprint, 2026,
+\href{https://doi.org/10.5281/zenodo.25402961}{doi:10.5281/zenodo.25402961}.
+\bibitem{Sh} T. Shaska, \emph{Graded Keller maps and the Jacobian Conjecture}, preprint, 22 July
+2026 (v2, 25 July 2026), \href{https://arxiv.org/abs/2607.20210}{arXiv:2607.20210}.
+\bibitem{Sp} D. E. Speyer, \emph{The geometry and structure of Gallagher's counterexamples to the
+Jacobian conjecture}, note, 23 July 2026,
+\url{https://sbseminar.wordpress.com/wp-content/uploads/2026/07/jacobiantangentsweep.pdf}.
+\bibitem{Yan} J. Yan, \emph{Fibers, omitted sets, and inequivalent counterexamples to the
+Jacobian Conjecture in dimension three}, preprint, 15 December 2026,
+\href{https://doi.org/10.5281/zenodo.25239460}{doi:10.5281/zenodo.25239460}.
+\end{thebibliography}
+
+\end{document}
